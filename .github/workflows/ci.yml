@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 打印问候
+        run: echo "Hello from GitHub Actions!"
+
+      - name: 列出文件
+        run: ls -la
+
+      - name: 显示当前时间
+        run: date
